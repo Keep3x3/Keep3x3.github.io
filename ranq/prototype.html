@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranq prototype</title>
+<meta name="description" content="Clickable prototype of Ranq, with fictional data.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.proto{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:start;padding:28px 0 56px}
+.phone{width:390px;height:800px;border-radius:46px;background:var(--ink);box-shadow:0 0 0 9px #0b0910,0 0 0 10px #ffffff2e,0 30px 80px #0009;overflow:hidden;position:relative;font-size:15px;line-height:1.35}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:34px 20px 30px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(200deg,#4f2c64 0,#17141f 300px);scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.tabs{padding-bottom:116px}
+.scr>*{flex:none}
+.eye{font-size:11px;font-weight:900;font-stretch:132%;letter-spacing:.02em;color:var(--mist);text-transform:uppercase}
+.eye.l{color:var(--lime)}
+.big{font-size:34px;font-weight:900;font-stretch:62%;line-height:1.05}
+.muted{color:var(--mist)}
+.sm{font-size:13px}
+.cardx{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px}
+.push{margin-top:auto!important}
+.pbtn{width:100%;border:0;border-radius:18px;padding:16px;font:800 16px/1.2 "Roboto Flex",system-ui,sans-serif;background:var(--lime);color:var(--ink);cursor:pointer}
+.pbtn:disabled{background:#ffffff24;color:#ffffff8c;cursor:not-allowed}
+.pbtn.g{background:#ffffff17;color:#fff}
+.pbtn.r{background:var(--rose);color:var(--ink)}
+.link{background:none;border:0;color:var(--fg);font:700 14px "Roboto Flex",system-ui,sans-serif;cursor:pointer;padding:8px;text-decoration:underline;text-underline-offset:3px}
+.trust{display:flex;gap:12px;align-items:center;font-weight:600}
+.ico{width:32px;height:32px;border-radius:10px;background:#c8ff3c1f;color:var(--lime);display:grid;place-items:center;flex:none}
+svg{display:block}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--lime);flex:none;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border-radius:16px;padding:12px 14px}
+.tile b{display:block;font-size:24px;font-weight:900;font-stretch:62%;font-variant-numeric:tabular-nums}
+.tile span{font-size:12.5px;color:var(--mist)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:var(--card);color:#fff;border-radius:99px;padding:8px 14px;font:800 13px "Roboto Flex",system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.match{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;color:#fff;font:inherit;cursor:pointer}
+.ag{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-stretch:75%;font-size:17px;background:#ffffff17}
+.ag.s{width:42px;height:42px;font-size:14px;border-radius:12px}
+.match b{font-weight:800;font-size:16px}
+.match .sc{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.win{color:var(--lime)}.loss{color:var(--rose)}
+.ralign{text-align:right}
+.ad{border:1px dashed #ffffff40;border-radius:18px;padding:16px;color:var(--mist);font-size:13px;text-align:center}
+.tabbar{position:absolute;left:14px;right:14px;bottom:16px;background:#2b2440;border:1px solid var(--line);border-radius:34px;padding:7px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tabbar button{border:0;background:none;color:var(--mist);border-radius:28px;padding:12px 6px;font:800 13px "Roboto Flex",system-ui,sans-serif;display:flex;gap:7px;align-items:center;justify-content:center;cursor:pointer}
+.tabbar button[aria-current=page]{background:var(--lime);color:var(--ink)}
+.acc{display:flex;gap:2px;height:12px}
+.acc i{border-radius:3px}
+.kv{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.kv b{font-weight:800;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:4px}
+.comp{display:flex;gap:8px}
+.back{align-self:flex-start;background:#ffffff17;border:0;color:#fff;border-radius:99px;padding:9px 15px 9px 11px;font:700 14px "Roboto Flex",system-ui,sans-serif;display:flex;gap:6px;align-items:center;cursor:pointer}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);background:none;border-inline:0;border-bottom:0;color:#fff;font:600 15px "Roboto Flex",system-ui,sans-serif;width:100%;text-align:left;text-decoration:none}
+.cardx.list{gap:0;padding:4px 16px}.cardx.list .line:first-child{border-top:0}
+button.line{cursor:pointer}
+.browser{background:#f4f4f6;color:#1b1726}
+.browser .bar2{background:#e2e2e8;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.browser .hole{border:2px dashed #8a8796;border-radius:20px;padding:26px 20px;display:grid;gap:12px;text-align:center}
+.browser .pbtn{background:#1b1726;color:#fff}.browser .pbtn.g{background:#dcdce4;color:#1b1726}
+.note{border-left:3px solid var(--lime);padding:2px 0 2px 12px;color:#ffffffd9;font-size:13.5px}
+.tip{position:absolute;pointer-events:none;background:#0b0910;border:1px solid #ffffff40;border-radius:10px;padding:6px 10px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-120%)}
+.side{display:grid;gap:18px;padding-top:12px;max-width:560px}
+.side .n{color:var(--lime);font-weight:900;font-stretch:125%;font-size:14px}
+.side dl{display:grid;gap:14px;margin:0}
+.side dt{font-weight:800}
+.side dd{margin:2px 0 0;color:var(--mist)}
+.side code{font-size:14px;color:#fff;word-break:break-word}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:36px 24px}
+.all figure{margin:0;display:grid;gap:14px;align-content:start}
+.all .mini{width:216px;height:430px;overflow:hidden}
+.all .phone{transform:scale(.52);transform-origin:0 0;margin:6px 0 0 6px;box-shadow:0 0 0 9px #0b0910,0 0 0 10px #ffffff2e}
+.all figcaption{font-weight:800}.all figcaption span{display:block;font-weight:400;color:var(--mist);font-size:14px}
+body.shot{background:var(--ink)}body.shot .phone{border-radius:0;box-shadow:none}
+@media(max-width:900px){.proto{grid-template-columns:1fr;gap:32px;justify-items:center}.side{max-width:none}}
+@media(max-width:440px){.proto .phone{width:calc(100vw - 40px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="index.html"><img src="icon.png" alt="">Ranq</a><a href="prototype.html">Prototype</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></header>
+<main>
+<div style="display:grid;gap:10px;padding:20px 0 8px"><h1 style="font-size:44px">Prototype</h1><p class="lead">Use the phone below as you would use the app. All figures are fictional, the sign-in is simulated, and nothing is sent anywhere. Letters stand in for agent images: the finished app will only use images from Riot's Public Content Catalog.</p></div>
+<div class="proto"><div class="phone" id="phone" tabindex="-1" aria-label="Ranq prototype"></div>
+<div class="side" id="side"><span class="n"></span><h2></h2><dl><div><dt>What happens here</dt><dd id="what"></dd></div><div><dt>Riot data used</dt><dd id="data"></dd></div></dl>
+<div class="steps" role="group" aria-label="Jump to a screen"><button class="chip" data-go="welcome">Welcome</button><button class="chip" data-go="consent">Opt-in</button><button class="chip" data-go="signin">Riot Sign On</button><button class="chip" data-go="matches">Matches</button><button class="chip" data-go="match">Match review</button><button class="chip" data-go="progress">Progress</button><button class="chip" data-go="settings">Settings</button><button class="chip" data-go="unlink">Unlink</button></div></div></div>
+<section><h2>The whole flow at a glance</h2><div class="all" id="all"></div></section>
+<noscript><p>The prototype needs JavaScript.</p></noscript>
+</main>
+<script>
+// Clickable prototype of Ranq. Every figure is fictional and computed from the ten sample matches below.
+// Nothing here talks to Riot Games: sign-in is simulated and no data is sent anywhere.
+const LEGAL = "Ranq isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.";
+
+const raw = [
+  // map, agent, queue, rounds won, rounds lost, kills, deaths, assists, head, body, leg hits, first bloods, first deaths, KAST rounds, multi-kills, weapon, its kills, rank, date, team, opponents
+  ['Ascent', 'Sova', 'Competitive', 13, 9, 19, 14, 8, 12, 40, 4, 3, 1, 17, { 2: 4, 3: 1 }, 'Vandal', 13, 'Gold 2', 'Today, 18:40', 'Jett Omen Killjoy Sage', 'Reyna Sova Brimstone Cypher Raze'],
+  ['Haven', 'Sova', 'Competitive', 11, 13, 16, 18, 9, 9, 38, 5, 2, 3, 16, { 2: 3 }, 'Vandal', 10, 'Gold 2', 'Today, 17:52', 'Raze Astra Cypher Breach', 'Jett Omen Killjoy Skye Phoenix'],
+  ['Lotus', 'Omen', 'Competitive', 13, 6, 17, 10, 11, 11, 31, 3, 1, 1, 16, { 2: 3, 3: 1 }, 'Phantom', 12, 'Gold 2', 'Yesterday, 21:15', 'Raze Skye Killjoy Fade', 'Neon Viper Sage Sova Chamber'],
+  ['Bind', 'Omen', 'Unrated', 13, 10, 20, 17, 7, 10, 44, 6, 2, 2, 17, { 2: 4, 3: 1 }, 'Phantom', 14, null, 'Yesterday, 20:20', 'Raze Brimstone Skye Cypher', 'Jett Viper Sova Sage Reyna'],
+  ['Split', 'Killjoy', 'Competitive', 9, 13, 13, 16, 4, 7, 30, 4, 1, 2, 14, { 2: 2 }, 'Vandal', 8, 'Gold 2', 'Dec 27, 22:05', 'Jett Omen Skye Sage', 'Raze Astra Cypher Breach Reyna'],
+  ['Ascent', 'Sova', 'Competitive', 13, 11, 22, 17, 10, 14, 46, 5, 4, 2, 19, { 2: 5, 3: 1, 4: 1 }, 'Vandal', 15, 'Gold 2', 'Dec 27, 21:10', 'Jett Omen Killjoy KAY/O', 'Phoenix Omen Sova Cypher Sage'],
+  ['Haven', 'Killjoy', 'Swiftplay', 5, 3, 9, 5, 3, 5, 16, 1, 1, 0, 7, { 2: 2 }, 'Vandal', 6, null, 'Dec 26, 19:30', 'Jett Sova Omen Sage', 'Raze Breach Astra Cypher Reyna'],
+  ['Lotus', 'Omen', 'Competitive', 10, 13, 15, 17, 8, 8, 36, 4, 1, 3, 16, { 2: 3 }, 'Phantom', 9, 'Gold 1', 'Dec 26, 18:35', 'Raze Fade Killjoy Skye', 'Neon Viper Sova Cypher Jett'],
+  ['Bind', 'Sova', 'Competitive', 13, 7, 18, 12, 9, 12, 34, 3, 3, 1, 16, { 2: 3, 3: 1 }, 'Vandal', 12, 'Gold 1', 'Dec 25, 17:45', 'Raze Brimstone Viper Cypher', 'Jett Omen Skye Sage Raze'],
+  ['Ascent', 'Omen', 'Competitive', 13, 8, 16, 13, 12, 10, 33, 4, 1, 1, 16, { 2: 3 }, 'Phantom', 11, 'Gold 1', 'Dec 25, 16:50', 'Jett Sova Killjoy Sage', 'Reyna Sova Astra Cypher Raze'],
+];
+const M = raw.map((r, id) => {
+  const [map, agent, queue, us, them, k, d, a, head, body, leg, fb, fd, kr, multi, weapon, wk, rank, when, team, foes] = r;
+  const dmg = head * 150 + body * 36 + leg * 30;
+  return { id, map, agent, queue, us, them, rounds: us + them, k, d, a, head, body, leg, fb, fd, kr, multi, weapon, wk, rank, when, dmg,
+    score: dmg + k * 105 + a * 25, win: us > them, team: [agent, ...team.split(' ')], foes: foes.split(' ') };
+});
+const sum = (l, f) => l.reduce((t, m) => t + f(m), 0);
+const pct = v => Math.round(v * 100) + '%';
+const calc = {
+  hs: l => sum(l, m => m.head) / sum(l, m => m.head + m.body + m.leg),
+  adr: l => sum(l, m => m.dmg) / sum(l, m => m.rounds),
+  kast: l => sum(l, m => m.kr) / sum(l, m => m.rounds),
+  acs: l => sum(l, m => m.score) / sum(l, m => m.rounds),
+  kd: l => sum(l, m => m.k) / sum(l, m => m.d),
+  wr: l => sum(l, m => m.win ? 1 : 0) / l.length,
+};
+const METRICS = {
+  hs: ['Headshots', 'Share of your hits that land on the head', pct],
+  adr: ['ADR', 'Average damage per round', v => String(Math.round(v))],
+  kast: ['KAST', 'Rounds with a kill, an assist, survived or traded', pct],
+};
+
+const I = {
+  bars: 'M5 20v-7M12 20V9M19 20V4', trend: 'M3 17l6-6 4 4 8-9M15 6h6v6', sliders: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',
+  shield: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4', eye: 'M3 3l18 18M10 5.2A10 10 0 0121 12a12 12 0 01-2.6 3.5M6.5 7A12 12 0 003 12s3 7 9 7a9 9 0 004-.9',
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6', back: 'M15 5l-7 7 7 7', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3', out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+};
+const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+const ag = (n, small) => `<span class="ag${small ? ' s' : ''}" title="${n}" aria-label="${n}">${n.replace('/', '').slice(0, 2)}</span>`;
+const trust = (i, t) => `<div class="trust"><span class="ico">${ic(i)}</span><span>${t}</span></div>`;
+const tile = (v, t) => `<div class="tile"><b>${v}</b><span>${t}</span></div>`;
+const tabbar = on => `<nav class="tabbar" aria-label="App tabs">${[['matches', 'bars', 'Matches'], ['progress', 'trend', 'Progress'], ['settings', 'sliders', 'Settings']]
+  .map(([s, i, t]) => `<button data-go="${s}"${s === on ? ' aria-current="page"' : ''}>${ic(i)}${t}</button>`).join('')}</nav>`;
+
+const st = { screen: 'welcome', filter: 'All', metric: 'hs', match: 0, agreed: false, cancelled: false, linked: false };
+
+function chart(metric) {
+  const l = [...M].reverse(), f = calc[metric], fmt = METRICS[metric][2], v = l.map(m => f([m])), W = 316, H = 150, L = 40, B = 20;
+  const step = metric === 'adr' ? 20 : .1, lo = Math.floor(Math.min(...v) / step) * step, hi = Math.ceil(Math.max(...v) / step) * step;
+  const x = i => L + 6 + i * (W - L - 14) / (l.length - 1), y = n => 8 + (1 - (n - lo) / (hi - lo)) * (H - B - 12);
+  const grid = [lo, (lo + hi) / 2, hi].map(g => `<line x1="${L}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#ffffff1f"/><text x="${L - 7}" y="${y(g) + 4}" text-anchor="end" fill="#ffffffb3" font-size="11">${fmt(g)}</text>`).join('');
+  const dots = l.map((m, i) => `<circle cx="${x(i)}" cy="${y(v[i])}" r="4" fill="#c8ff3c" stroke="#281f3c" stroke-width="2"/><rect x="${x(i) - 13}" y="0" width="27" height="${H - B}" fill="transparent" data-tip="${m.map} · ${fmt(v[i])}" data-x="${x(i)}" data-y="${y(v[i])}"/>`).join('');
+  return `<div style="position:relative"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${METRICS[metric][0]} over the last ten matches, oldest to newest: ${v.map(fmt).join(', ')}">${grid}
+    <polyline points="${v.map((n, i) => x(i) + ',' + y(n)).join(' ')}" fill="none" stroke="#c8ff3c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots}
+    <text x="${L}" y="${H - 3}" fill="#ffffffb3" font-size="11">Dec 25</text><text x="${W}" y="${H - 3}" text-anchor="end" fill="#ffffffb3" font-size="11">Today</text></svg><div class="tip" hidden></div></div>`;
+}
+
+const S = {
+  welcome: () => `<div class="scr"><div style="display:flex;gap:10px;align-items:center;font-weight:900;font-stretch:125%"><img src="icon.png" alt="" width="34" height="34" style="border-radius:9px">Ranq</div>
+    <div class="big" style="font-size:46px;margin-top:70px">Your matches,<br>explained.<br>Your progress,<br>in plain sight.</div>
+    <div style="display:grid;gap:12px;margin-top:10px">${trust('shield', "Sign-in on Riot's own page")}${trust('eye', 'Ranq never sees your password')}${trust('user', 'Only you see your stats in Ranq')}</div>
+    <button class="pbtn push" data-go="consent">Link my Riot account</button><button class="link" data-go="matches" data-sample>Try with sample data</button>
+    <p class="muted" style="font-size:11px;line-height:1.4">${LEGAL}</p></div>`,
+
+  consent: () => `<div class="scr"><button class="back" data-go="welcome">${ic('back', 16)}Back</button><div><div class="eye l">Before you link</div><div class="big">What you share with Ranq</div></div>
+    ${st.cancelled ? '<div class="note" role="status">Sign-in cancelled. Nothing was shared.</div>' : ''}
+    <div class="cardx"><b>Ranq will read</b><span>Your Riot ID and region</span><span>Your VALORANT match history and your own results in each match</span></div>
+    <div class="cardx"><b>Ranq will never</b><span>See or store your password</span><span>Show your data to other Ranq users</span><span>Read your store, wallet or friends</span></div>
+    <p class="note">Linking your account makes your player data public. In Ranq, only you can see it.</p>
+    <label class="check"><input type="checkbox" id="ok"${st.agreed ? ' checked' : ''}><span>I agree to share this data with Ranq. I can unlink and delete it at any time.</span></label>
+    <button class="pbtn push" id="cont" data-go="signin"${st.agreed ? '' : ' disabled'}>Continue to Riot Games</button><a class="link" style="text-align:center" href="privacy.html">Privacy policy</a></div>`,
+
+  signin: () => `<div class="scr browser"><div class="bar2">${ic('lock', 15)}auth.riotgames.com</div>
+    <div class="hole"><b style="font-size:19px">Riot's own sign-in page opens here</b><span>It opens in the phone's secure browser, outside Ranq. The player signs in and approves access with Riot Games.</span><span>That page belongs to Riot Games, so this prototype doesn't copy it.</span></div>
+    <button class="pbtn push" data-go="matches" data-link>Simulate: player approves</button><button class="pbtn g" data-go="consent" data-cancel>Simulate: player cancels</button></div>`,
+
+  matches: () => {
+    const l = st.filter === 'All' ? M : M.filter(m => m.queue === st.filter), ranked = M.find(m => m.rank);
+    return `<div class="scr tabs"><div><div class="eye l">${st.linked ? 'SamplePlayer #DEMO' : 'Sample data'}</div><div class="big">Matches</div></div>
+    <div class="cardx" style="grid-template-columns:auto 1fr;align-items:center"><span class="ag" style="width:64px;height:64px;border-radius:50%;color:#f0c64f;background:#f0c64f26">G2</span><div><div class="eye">Rank in your last ranked match</div><div class="big" style="font-size:28px">${ranked.rank}</div><div class="muted sm">Read from Riot's match data. Never estimated.</div></div></div>
+    <div class="tiles">${tile(pct(calc.wr(l)), 'wins')}${tile(calc.kd(l).toFixed(2), 'K/D')}${tile(Math.round(calc.acs(l)), 'avg. score')}</div>
+    <div class="chips" role="group" aria-label="Game mode">${['All', 'Competitive', 'Unrated', 'Swiftplay'].map(q => `<button class="chip" data-filter="${q}" aria-pressed="${q === st.filter}">${q}</button>`).join('')}</div>
+    ${l.map((m, i) => `<button class="match" data-go="match" data-id="${m.id}">${ag(m.agent)}<span><b class="${m.win ? 'win' : 'loss'}">${m.win ? 'Win' : 'Loss'}</b><br>${m.map} · ${m.queue}<br><span class="muted sm">${m.when}</span></span><span class="ralign"><span class="sc">${m.us} – ${m.them}</span><br><span class="muted">${m.k} / ${m.d} / ${m.a}</span></span></button>${i === 3 ? '<div class="ad">Advertisement (free version)</div>' : ''}`).join('')}</div>${tabbar('matches')}`;
+  },
+
+  match: () => {
+    const m = M[st.match], t = m.head + m.body + m.leg, seg = (n, c) => `<i style="flex:${n};background:${c}"></i>`;
+    return `<div class="scr"><button class="back" data-go="matches">${ic('back', 16)}Matches</button>
+    <div style="display:flex;justify-content:space-between;align-items:end"><div><div class="eye l">${m.map} · ${m.queue}</div><div class="big ${m.win ? 'win' : 'loss'}">${m.win ? 'Win' : 'Loss'}</div><div class="muted sm">${m.when}${m.rank ? ' · ' + m.rank : ''}</div></div><div class="big" style="font-size:44px">${m.us} – ${m.them}</div></div>
+    <div class="cardx" style="grid-template-columns:auto 1fr auto;align-items:center">${ag(m.agent)}<div><b>You · ${m.agent}</b><div class="muted">${m.k} / ${m.d} / ${m.a}</div></div><div class="ralign"><b style="font-size:20px">${Math.round(calc.acs([m]))}</b><div class="muted sm">combat score</div></div></div>
+    <div class="tiles">${tile(pct(calc.hs([m])), 'headshots')}${tile(Math.round(calc.adr([m])), 'ADR')}${tile(pct(calc.kast([m])), 'KAST')}</div>
+    <div class="cardx"><div class="eye">Where your shots land</div><div class="acc">${seg(m.head, '#c8ff3c')}${seg(m.body, '#a48cf2')}${seg(m.leg, '#ffffff59')}</div>
+      <div class="kv"><span>Head <b>${pct(m.head / t)}</b></span><span>Body <b>${pct(m.body / t)}</b></span><span>Legs <b>${pct(m.leg / t)}</b></span></div></div>
+    <div class="cardx"><div class="kv"><span>First bloods</span><b>${m.fb}</b></div><div class="kv"><span>First deaths</span><b>${m.fd}</b></div><div class="kv"><span>Multi-kills</span><b>${Object.entries(m.multi).map(([n, c]) => `${c} × ${n}K`).join(', ')}</b></div><div class="kv"><span>Best weapon</span><b>${m.weapon}, ${m.wk} kills</b></div></div>
+    <div class="cardx"><div class="eye">Your team's agents</div><div class="comp">${m.team.map(a => ag(a, 1)).join('')}</div><div class="eye">Opponents' agents</div><div class="comp">${m.foes.map(a => ag(a, 1)).join('')}</div>
+      <p class="note">Other players haven't agreed to share their data with Ranq, so their names, ranks and stats are never shown.</p></div></div>`;
+  },
+
+  progress: () => {
+    const now = M.slice(0, 5), before = M.slice(5), by = key => [...new Set(M.map(m => m[key]))].map(n => { const l = M.filter(m => m[key] === n); return { n, l, w: sum(l, m => m.win ? 1 : 0) }; }).sort((a, b) => b.l.length - a.l.length);
+    const list = key => by(key).map(({ n, l, w }) => `<div style="display:grid;gap:6px"><div class="kv"><span>${n}</span><span class="muted sm"><b style="color:#fff;font-size:15px">${w}</b> of ${l.length} won</span></div><div class="bar"><i style="width:${w / l.length * 100}%"></i></div></div>`).join('');
+    const [name, help] = METRICS[st.metric];
+    return `<div class="scr tabs"><div><div class="eye l">Last 10 matches</div><div class="big">Progress</div></div>
+    <div class="chips" role="group" aria-label="Statistic">${Object.entries(METRICS).map(([k, [t]]) => `<button class="chip" data-metric="${k}" aria-pressed="${k === st.metric}">${t}</button>`).join('')}</div>
+    <div class="cardx"><div><b>${name}, match by match</b><div class="muted sm">${help}</div></div>${chart(st.metric)}</div>
+    <div class="cardx"><div><b>You, compared with yourself</b><div class="muted sm">Your last 5 matches, then the 5 before</div></div>${Object.entries(METRICS).map(([k, [t, , f]]) => `<div class="kv"><span>${t}</span><span><b>${f(calc[k](now))}</b> <span class="muted">from ${f(calc[k](before))}</span></span></div>`).join('')}</div>
+    <div class="cardx"><b>Wins by map</b>${list('map')}</div><div class="cardx"><b>Wins by agent</b>${list('agent')}</div></div>${tabbar('progress')}`;
+  },
+
+  settings: () => `<div class="scr tabs"><div class="big">Settings</div>
+    <div class="cardx"><div class="eye">Riot account</div><div class="kv"><b>${st.linked ? 'SamplePlayer #DEMO' : 'Not linked'}</b><span class="muted sm">${st.linked ? 'Linked today' : 'Sample data'}</span></div>
+      ${st.linked ? '<button class="pbtn g" data-go="unlink">Unlink and delete my data</button>' : '<button class="pbtn" data-go="consent">Link my Riot account</button>'}</div>
+    <div class="cardx list"><div class="line">Language<span class="muted">English</span></div><div class="line">Advertising choices<span class="muted">Not personalised</span></div><a class="line" href="privacy.html">Privacy policy${ic('out', 15)}</a><a class="line" href="terms.html">Terms of use${ic('out', 15)}</a><a class="line" href="support.html">Support${ic('out', 15)}</a></div>
+    <p class="muted" style="font-size:12px;line-height:1.45">${LEGAL}</p></div>${tabbar('settings')}`,
+
+  unlink: () => `<div class="scr"><button class="back" data-go="settings">${ic('back', 16)}Settings</button><div class="big" style="margin-top:60px">Unlink your Riot account?</div>
+    <p class="muted">Ranq deletes your Riot ID, your match history and your statistics from its server and from this phone. This can't be undone.</p><p class="muted">Your Riot account itself isn't changed.</p>
+    <button class="pbtn r push" data-go="welcome" data-unlink>Unlink and delete</button><button class="pbtn g" data-go="settings">Keep my account linked</button></div>`,
+};
+
+const INFO = {
+  welcome: ['Welcome', "The player links a Riot account or looks around with sample data first. Riot's legal notice is visible from the first screen.", 'No Riot data.'],
+  consent: ['Opt-in', 'Ranq says what it reads, what it never does, and that linking makes player data public. The button stays off until the player agrees.', 'No Riot data yet.'],
+  signin: ['Riot Sign On', "The player signs in on Riot's page, in the system browser. If they cancel, they return to the previous step and nothing is shared.", 'RSO, then <code>/riot/account/v1/accounts/me</code> and <code>/riot/account/v1/active-shards</code>'],
+  matches: ["The player's matches", 'Their own finished matches, filtered by game mode. The rank is the one Riot recorded in the last ranked match.', '<code>/val/match/v1/matchlists/by-puuid</code>, <code>/val/match/v1/matches</code>'],
+  match: ['Match review', "The player's own performance after the match. Other players appear only as the agents that were played.", '<code>/val/match/v1/matches</code>, <code>/val/content/v1/contents</code> for names'],
+  progress: ['Progress', 'Trends over time, by map and by agent. Players are compared only with themselves, never with a rating made by Ranq.', "Computed from the player's own matches."],
+  settings: ['Settings', 'Account, advertising choices, privacy policy, terms and the legal notice, always within reach.', 'No extra Riot data.'],
+  unlink: ['Unlink', 'One button removes the link and deletes the data. It returns to the welcome screen.', "Deletes everything Ranq stored about the player."],
+};
+const ORDER = Object.keys(INFO);
+const $ = s => document.querySelector(s);
+
+function draw(focus) {
+  const p = $('#phone'); p.innerHTML = S[st.screen]();
+  const s = $('#side'); if (!s) return;
+  const [t, d, data] = INFO[st.screen];
+  s.querySelector('.n').textContent = `Step ${ORDER.indexOf(st.screen) + 1} of ${ORDER.length}`;
+  s.querySelector('h2').textContent = t; s.querySelector('#what').textContent = d; s.querySelector('#data').innerHTML = data;
+  s.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === st.screen));
+  if (focus) p.focus({ preventScroll: true });
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.filter) { st.filter = d.filter; return draw(); }
+  if (d.metric) { st.metric = d.metric; return draw(); }
+  if (!d.go) return;
+  if ('id' in d) st.match = +d.id;
+  if ('link' in d) st.linked = true;
+  if ('sample' in d) st.linked = false;
+  if ('unlink' in d) Object.assign(st, { linked: false, agreed: false });
+  if (b.closest('#side') && ['matches', 'match', 'progress', 'settings', 'unlink'].includes(d.go)) st.linked = true;
+  st.cancelled = 'cancel' in d; st.screen = d.go; draw(true);
+});
+document.addEventListener('change', e => { if (e.target.id === 'ok') { st.agreed = e.target.checked; $('#cont').disabled = !st.agreed; } });
+document.addEventListener('pointerover', e => {
+  document.querySelectorAll('.tip').forEach(t => { t.hidden = true; });
+  const r = e.target.closest?.('[data-tip]'); if (!r) return;
+  const svg = r.ownerSVGElement, tip = svg.nextElementSibling, k = svg.getBoundingClientRect().width / 316;
+  tip.textContent = r.dataset.tip; tip.style.left = Math.min(Math.max(r.dataset.x * k, 60), 316 * k - 50) + 'px'; tip.style.top = r.dataset.y * k + 'px'; tip.hidden = false;
+});
+
+const shot = new URLSearchParams(location.search).get('shot');
+if (shot && S[shot]) {
+  Object.assign(st, { screen: shot, linked: true, agreed: true }); document.body.className = 'shot'; document.body.innerHTML = '<div class="phone" id="phone"></div>'; draw();
+} else {
+  if ($('#all')) {
+    const keep = { ...st }; Object.assign(st, { linked: true, agreed: true });
+    $('#all').innerHTML = ORDER.map((k, i) => `<figure><div class="mini"><div class="phone" inert>${S[k]()}</div></div><figcaption>${i + 1}. ${INFO[k][0]}<span>${INFO[k][1]}</span></figcaption></figure>`).join('');
+    Object.assign(st, keep);
+  }
+  draw();
+}
+</script>
+<footer><p>Ranq isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><p>Ranq is made by Bastien Piechon, an independent developer in France. Contact: <a href="mailto:bastien.piechon@icloud.com">bastien.piechon@icloud.com</a></p></footer>
+</div>
+</body>
+</html>
